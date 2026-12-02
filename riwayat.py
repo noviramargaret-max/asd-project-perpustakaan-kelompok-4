@@ -95,3 +95,28 @@ def tampilkan_riwayat_per_buku():
 
     print(f"Menampilkan {jumlah} riwayat untuk buku {kode}.")
     _cetak_tabel(punya_kode)
+
+
+# ---------------------------------------------------------------------------
+# R4: N riwayat terbaru (terbaru ke terlama, lewat tail dan prev)
+# ---------------------------------------------------------------------------
+
+def tampilkan_riwayat_terbaru():
+    print("\n=== RIWAYAT TERBARU ===")
+    if daftar_riwayat.is_empty():
+        print("Belum ada riwayat.")
+        return
+
+    teks = input("Jumlah riwayat yang ingin ditampilkan (N): ").strip()
+    try:
+        n = int(teks)
+    except ValueError:
+        print("Gagal: N harus berupa angka bulat.")
+        return
+    if n <= 0:
+        print("Gagal: N harus lebih dari 0.")
+        return
+
+    tampil = min(n, daftar_riwayat.jumlah)   # N > jumlah catatan: tampilkan semua
+    print(f"Menampilkan {tampil} riwayat terbaru.")
+    _cetak_tabel(lambda: daftar_riwayat.iter_mundur(n))
