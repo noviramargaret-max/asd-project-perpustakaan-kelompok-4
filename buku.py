@@ -151,7 +151,9 @@ def tambah_buku(koleksi):
         "status": STATUS_TERSEDIA,  # status awal otomatis
     }
     koleksi.append(buku_baru)
+    catat_riwayat("TAMBAH", kode, judul, "-", ringkasan_buku(buku_baru))
     print(f"Buku '{judul}' dengan kode {kode} berhasil ditambahkan ke koleksi.")
+    
 
 
 # ---------------------------------------------------------------------------
