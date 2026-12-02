@@ -17,9 +17,10 @@ def tampilkan_menu():
     print("4. Update status buku (pinjam/kembali)")
     print("5. Filter buku berdasarkan genre")
     print("6. Hapus buku")
-    print("7. Muat data contoh (untuk demo)")
-    print("0. Keluar")
-
+    print("7. Tampilkan seluruh riwayat")
+    print("8. Riwayat per buku")
+    print("9. Riwayat terbaru")
+    print("10. Muat data contoh (untuk demo)")
 
 def main():
     # Array of Struct: list berisi dict, satu dict = satu buku
