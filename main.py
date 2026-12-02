@@ -51,11 +51,10 @@ def main():
         elif pilihan == "10":
             buku.muat_data_contoh(koleksi_buku)
         elif pilihan == "0":
-            print("Terima kasih. Data tidak disimpan permanen pada Tahap 1.")
+           print("Terima kasih. Data dan riwayat tidak disimpan permanen.")
             break
         else:
-            print("Pilihan tidak valid. Masukkan angka 0 sampai 7.")
-
+           print("Pilihan tidak valid. Masukkan angka 0 sampai 10.")
 
 if __name__ == "__main__":
     main()
