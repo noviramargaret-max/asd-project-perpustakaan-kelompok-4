@@ -249,6 +249,8 @@ def update_status_buku(koleksi):
 
     status_lama = buku["status"]
     buku["status"] = status_baru
+    aksi = "PINJAM" if status_baru == STATUS_DIPINJAM else "KEMBALI"
+    catat_riwayat(aksi, buku["kode_buku"], buku["judul"], status_lama, status_baru)
     print(f"Buku '{buku['judul']}' berhasil {kata_kerja}. "
           f"Status diubah: {status_lama} menjadi {status_baru}.")
 
