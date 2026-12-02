@@ -43,6 +43,12 @@ def main():
         elif pilihan == "6":
             buku.hapus_buku(koleksi_buku)
         elif pilihan == "7":
+            riwayat.tampilkan_semua_riwayat()
+        elif pilihan == "8":
+            riwayat.tampilkan_riwayat_per_buku()
+        elif pilihan == "9":
+            riwayat.tampilkan_riwayat_terbaru()
+        elif pilihan == "10":
             buku.muat_data_contoh(koleksi_buku)
         elif pilihan == "0":
             print("Terima kasih. Data tidak disimpan permanen pada Tahap 1.")
