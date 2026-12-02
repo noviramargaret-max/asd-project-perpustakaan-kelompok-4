@@ -1,7 +1,7 @@
 # Sistem Perpustakaan Mini
 
 Project Semester Algoritma dan Struktur Data, Sistem Informasi, FTI Universitas Merdeka Malang.
-Tema 3, Tahap 1 (Array & Struct).
+Tema 3, Tahap 1 (Array & Struct) dan Tahap 2 (Riwayat dengan Linked List).
 
 ## 1. Nama & Anggota Kelompok
 
@@ -41,13 +41,21 @@ Pilih menu dengan mengetik angka lalu tekan Enter. Menu 7 memuat data untuk demo
 - [x] F6: Hapus buku (ditolak jika status Dipinjam, konfirmasi y/n sebelum hapus)
 
 ## 5. Pembagian Tugas
-
+Tahap 1
 | Anggota | Tugas |
 |---------|-------|
 | [Novira Amelia Margaret] | [F1 dan F5: Tambah Bukui Baru Dan Filter Buku Berdasarkan Genre] |
 | [Diflora Hilda Jelirusma Tole] | [F2 dan F6: Tampilkan Semua Buku Dan Hapus Buku] |
 | [Veronika Susanti Kae] | [F3: Cari Buku] |
 | [Martha Hilda Eren] | [F4: Update Status Buku] |
+
+Tahap 2
+| Anggota | Tugas |
+|---------|-------|
+| [Novira Amelia Margaret] | [Struktur data: class Node dan Doubly Linked List dengan tail ('riwayat.py')] |
+| [Diflora Hilda Jelirusma Tole] | [R1: 'catat_riwayat' dan pemasangan di F1, F4, F6 ('buku.py')] |
+| [Veronika Susanti Kae] | [R2 Tampilkan seluruh riwayat dan R3 Riwayat per buku] |
+| [Martha Hilda Eren] | [R4 Riwayat terbaru, menu di 'main.py', README, dan pengujian] |
 
 ## Struktur File
 
