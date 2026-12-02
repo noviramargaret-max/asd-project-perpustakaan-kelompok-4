@@ -4,6 +4,7 @@ Jalankan dengan: python main.py
 """
 
 import buku
+import riwayat
 
 
 def tampilkan_menu():
