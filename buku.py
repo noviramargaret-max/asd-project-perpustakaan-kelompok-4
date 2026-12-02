@@ -6,6 +6,7 @@ Atribut wajib: kode_buku, judul, pengarang, genre, tahun_terbit, status.
 """
 
 from datetime import datetime
+from riwayat import catat_riwayat, ringkasan_buku
 
 STATUS_TERSEDIA = "Tersedia"
 STATUS_DIPINJAM = "Dipinjam"
