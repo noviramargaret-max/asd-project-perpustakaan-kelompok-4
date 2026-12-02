@@ -335,5 +335,7 @@ def muat_data_contoh(koleksi):
                 "tahun_terbit": tahun,
                 "status": STATUS_TERSEDIA,
             })
+            koleksi.append(buku_contoh)
+            catat_riwayat("TAMBAH", kode, judul, "-", ringkasan_buku(buku_contoh))
             ditambah += 1
     print(f"{ditambah} data contoh dimuat ke koleksi.")
