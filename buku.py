@@ -305,6 +305,8 @@ def hapus_buku(koleksi):
 
     if minta_konfirmasi("Yakin ingin menghapus buku ini?"):
         koleksi.remove(buku)
+        catat_riwayat("HAPUS", buku["kode_buku"], buku["judul"],
+                      ringkasan_buku(buku), "-")
         print(f"Buku '{buku['judul']}' dengan kode {buku['kode_buku']} berhasil dihapus dari koleksi.")
     else:
         print("Penghapusan dibatalkan.")
