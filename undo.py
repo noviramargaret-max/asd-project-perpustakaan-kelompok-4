@@ -66,3 +66,27 @@ def rekam_undo(aksi, kode, data_pulih, posisi=None):
     if posisi is not None:
         entri["posisi"] = posisi
     stack_undo.push(entri)
+
+# ---------------------------------------------------------------------------
+# U5: Lihat aksi terakhir (pakai peek, tidak mengubah ukuran stack)
+# ---------------------------------------------------------------------------
+
+def lihat_aksi_terakhir():
+    print("\n=== LIHAT AKSI TERAKHIR ===")
+    if stack_undo.is_empty():
+        print("Tidak ada aksi yang bisa dibatalkan.")
+        return
+
+    entri = stack_undo.peek()
+    aksi = entri["aksi"]
+    kode = entri["kode_buku"]
+
+    if aksi in ("PINJAM", "KEMBALI"):
+        keterangan = f" (status lama: {entri['data_pulih']})"
+    elif aksi == "HAPUS":
+        keterangan = f" (posisi semula: urutan ke-{entri['posisi'] + 1})"
+    else:
+        keterangan = ""
+
+    print(f"Aksi yang bisa dibatalkan: {stack_undo.size()}")
+    print(f"Aksi terakhir: {aksi} buku {kode}{keterangan}")
