@@ -7,7 +7,7 @@ Atribut wajib: kode_buku, judul, pengarang, genre, tahun_terbit, status.
 
 from datetime import datetime
 from riwayat import catat_riwayat, ringkasan_buku
-from undo import rekam_undo
+from undo import rekam_undo, stack_undo
 
 STATUS_TERSEDIA = "Tersedia"
 STATUS_DIPINJAM = "Dipinjam"
@@ -343,7 +343,52 @@ def hapus_buku(koleksi):
         print(f"Buku '{buku['judul']}' dengan kode {buku['kode_buku']} berhasil dihapus dari koleksi.")
     else:
         print("Penghapusan dibatalkan.")
+        
+# ---------------------------------------------------------------------------
+# Fitur U3: Undo aksi terakhir (memakai fungsi inti, bukan F1/F4/F6)
+# ---------------------------------------------------------------------------
 
+def undo_terakhir(koleksi):
+    print("\n=== UNDO AKSI TERAKHIR ===")
+    if stack_undo.is_empty():
+        print("Tidak ada aksi yang bisa dibatalkan.")
+        return
+
+    entri = stack_undo.pop()
+    aksi = entri["aksi"]
+    kode = entri["kode_buku"]
+
+    if aksi == "HAPUS":
+        buku_pulih = entri["data_pulih"].copy()
+        sisipkan_buku_inti(koleksi, entri["posisi"], buku_pulih)
+        judul = buku_pulih["judul"]
+        print(f"Undo berhasil: buku '{judul}' dikembalikan ke koleksi.")
+        catat_riwayat("UNDO", kode, judul, "-", ringkasan_buku(buku_pulih),
+                      aksi_dibatalkan="HAPUS")
+        return
+
+    # TAMBAH, PINJAM, dan KEMBALI membutuhkan buku yang masih ada di koleksi
+    buku = cari_berdasarkan_kode(koleksi, kode)
+    if buku is None:
+        print(f"Undo gagal: buku dengan kode '{kode}' tidak ditemukan.")
+        return
+    judul = buku["judul"]
+
+    if aksi == "TAMBAH":
+        ringkasan = ringkasan_buku(buku)
+        hapus_buku_inti(koleksi, buku)
+        print(f"Undo berhasil: penambahan buku '{judul}' dibatalkan.")
+        catat_riwayat("UNDO", kode, judul, ringkasan, "-", aksi_dibatalkan="TAMBAH")
+    else:
+        # PINJAM atau KEMBALI: kembalikan status lama yang tersimpan di entri
+        status_sebelum = buku["status"]
+        status_pulih = entri["data_pulih"]
+        ubah_status_inti(buku, status_pulih)
+        kata = "peminjaman" if aksi == "PINJAM" else "pengembalian"
+        print(f"Undo berhasil: {kata} buku '{judul}' dibatalkan. "
+              f"Status dikembalikan dari {status_sebelum} menjadi {status_pulih}.")
+        catat_riwayat("UNDO", kode, judul, status_sebelum, status_pulih,
+                      aksi_dibatalkan=aksi)
 
 # ---------------------------------------------------------------------------
 # Tambahan: data contoh untuk demo/pengujian (data hilang saat program ditutup)
