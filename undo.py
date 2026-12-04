@@ -50,3 +50,19 @@ class Stack:
 
 # Satu stack undo untuk seluruh program
 stack_undo = Stack()
+
+# ---------------------------------------------------------------------------
+# U2: Rekam aksi (satu fungsi, dipanggil dari F1, F4, F6 di buku.py)
+# ---------------------------------------------------------------------------
+
+def rekam_undo(aksi, kode, data_pulih, posisi=None):
+    """Rekam satu aksi yang BERHASIL sebagai entri di stack undo.
+    'posisi' hanya diisi untuk aksi HAPUS."""
+    entri = {
+        "aksi": aksi,
+        "kode_buku": kode,
+        "data_pulih": data_pulih,
+    }
+    if posisi is not None:
+        entri["posisi"] = posisi
+    stack_undo.push(entri)
