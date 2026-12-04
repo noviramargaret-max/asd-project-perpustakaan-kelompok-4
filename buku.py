@@ -178,10 +178,8 @@ def tambah_buku(koleksi):
         "tahun_terbit": tahun,
         "status": STATUS_TERSEDIA,  # status awal otomatis
     }
-    koleksi.append(buku_baru)
-    catat_riwayat("TAMBAH", kode, judul, "-", ringkasan_buku(buku_baru))
-    tambah_buku_inti(koleksi, buku_baru)
     
+    tambah_buku_inti(koleksi, buku_baru)
     catat_riwayat("TAMBAH", kode, judul, "-", ringkasan_buku(buku_baru))
     rekam_undo("TAMBAH", kode, "-")
     print(f"Buku '{judul}' dengan kode {kode} berhasil ditambahkan ke koleksi.")
@@ -280,10 +278,6 @@ def update_status_buku(koleksi):
         return
 
     status_lama = buku["status"]
-    buku["status"] = status_baru
-    aksi = "PINJAM" if status_baru == STATUS_DIPINJAM else "KEMBALI"
-    catat_riwayat(aksi, buku["kode_buku"], buku["judul"], status_lama, status_baru)
-    
     ubah_status_inti(buku, status_baru)
     aksi = "PINJAM" if status_baru == STATUS_DIPINJAM else "KEMBALI"
     catat_riwayat(aksi, buku["kode_buku"], buku["judul"], status_lama, status_baru)
@@ -341,10 +335,6 @@ def hapus_buku(koleksi):
     print(f"  Status    : {penanda_status(buku['status'])}")
 
     if minta_konfirmasi("Yakin ingin menghapus buku ini?"):
-        koleksi.remove(buku)
-        catat_riwayat("HAPUS", buku["kode_buku"], buku["judul"],
-                      ringkasan_buku(buku), "-")
-
         salinan = buku.copy()                      # data untuk Undo
         posisi = hapus_buku_inti(koleksi, buku)    # catat indeks sebelum hilang
         catat_riwayat("HAPUS", buku["kode_buku"], buku["judul"],
