@@ -7,6 +7,7 @@ Atribut wajib: kode_buku, judul, pengarang, genre, tahun_terbit, status.
 
 from datetime import datetime
 from riwayat import catat_riwayat, ringkasan_buku
+from undo import rekam_undo
 
 STATUS_TERSEDIA = "Tersedia"
 STATUS_DIPINJAM = "Dipinjam"
@@ -95,6 +96,33 @@ def tampilkan_detail(buku):
     print(f"  Tahun Terbit : {buku['tahun_terbit']}")
     print(f"  Status       : {penanda_status(buku['status'])}")
 
+# ---------------------------------------------------------------------------
+# Fungsi inti pengubah data (dipakai F1, F4, F6, dan Undo)
+# Tidak mencatat riwayat dan tidak merekam undo, supaya Undo bisa memakainya
+# tanpa memanggil F1/F4/F6 dan tanpa menambah entri baru ke stack.
+# ---------------------------------------------------------------------------
+
+def tambah_buku_inti(koleksi, buku_baru):
+    """Tambahkan buku di akhir koleksi."""
+    koleksi.append(buku_baru)
+
+
+def ubah_status_inti(buku, status_baru):
+    """Ubah status satu buku."""
+    buku["status"] = status_baru
+
+
+def hapus_buku_inti(koleksi, buku):
+    """Hapus buku dari koleksi. Mengembalikan posisi (indeks) buku sebelum
+    dihapus, supaya Undo bisa menyisipkannya kembali di tempat semula."""
+    posisi = koleksi.index(buku)
+    del koleksi[posisi]
+    return posisi
+
+
+def sisipkan_buku_inti(koleksi, posisi, buku):
+    """Sisipkan buku di posisi tertentu pada koleksi."""
+    koleksi.insert(posisi, buku)
 
 # ---------------------------------------------------------------------------
 # Fitur 1: Tambah Buku Baru
