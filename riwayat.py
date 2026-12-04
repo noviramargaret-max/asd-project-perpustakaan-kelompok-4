@@ -107,9 +107,9 @@ def _cetak_tabel(buat_iterator):
      
     lebar = [len(nama) for nama in kolom]
     for data in buat_iterator():
-        for i, k in enumerate(kunci):
-            lebar[i] = max(lebar[i], len(str(data[k])))
-
+        for i, sel in enumerate(isi_baris(data)):
+            lebar[i] = max(lebar[i], len(str(sel)))
+            
     def format_baris(isi):
         return " | ".join(str(sel).ljust(lebar[i]) for i, sel in enumerate(isi))
 
