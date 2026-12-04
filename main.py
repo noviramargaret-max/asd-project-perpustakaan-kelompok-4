@@ -5,6 +5,7 @@ Jalankan dengan: python main.py
 
 import buku
 import riwayat
+import undo
 
 
 def tampilkan_menu():
@@ -20,8 +21,9 @@ def tampilkan_menu():
     print("7. Tampilkan seluruh riwayat")
     print("8. Riwayat per buku")
     print("9. Riwayat terbaru")
-    print("10. Muat data contoh (untuk demo)")
-
+    print("10. Undo aksi terakhir")
+    print("11. Lihat aksi terakhir")
+    print("12. Muat data contoh (untuk demo)")
 def main():
     # Array of Struct: list berisi dict, satu dict = satu buku
     koleksi_buku = []
@@ -48,13 +50,17 @@ def main():
             riwayat.tampilkan_riwayat_per_buku()
         elif pilihan == "9":
             riwayat.tampilkan_riwayat_terbaru()
-        elif pilihan == "10":
+         elif pilihan == "10":
+            buku.undo_terakhir(koleksi_buku)
+        elif pilihan == "11":
+            undo.lihat_aksi_terakhir()
+        elif pilihan == "12":
             buku.muat_data_contoh(koleksi_buku)
         elif pilihan == "0":
            print("Terima kasih. Data dan riwayat tidak disimpan permanen.")
             break
         else:
-           print("Pilihan tidak valid. Masukkan angka 0 sampai 10.")
+           print("Pilihan tidak valid. Masukkan angka 0 sampai 12.")
 
 if __name__ == "__main__":
     main()
