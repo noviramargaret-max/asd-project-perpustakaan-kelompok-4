@@ -1,7 +1,7 @@
 # Sistem Perpustakaan Mini
 
 Project Semester Algoritma dan Struktur Data, Sistem Informasi, FTI Universitas Merdeka Malang.
-Tema 3, Tahap 1 (Array & Struct) dan Tahap 2 (Riwayat dengan Linked List).
+Tema 3, Tahap 1 (Array & Struct), Tahap 2 (Riwayat dengan Linked List), dan Tahap 3 (Undo.py)
 
 ## 1. Nama & Anggota Kelompok
 
@@ -57,10 +57,20 @@ Tahap 2
 | [Veronika Susanti Kae] | [R2 Tampilkan seluruh riwayat dan R3 Riwayat per buku] |
 | [Martha Hilda Eren] | [R4 Riwayat terbaru, menu di 'main.py', README, dan pengujian] |
 
+Tahap 3
+| Anggota | Tugas |
+|---------|-------|
+| [Novira Amelia Margaret] | [U1: class Stack (`undo.py`)] |
+| [Diflora Hilda Jelirusma Tole] | [U2: `rekam_undo`, fungsi inti, pemasangan di F1, F4, F6] |
+| [Veronika Susanti Kae] | [U4 catat UNDO di riwayat dan U5 lihat aksi terakhir] |
+| [Martha Hilda Eren] | [U3 Undo aksi terakhir, menu di `main.py`, README, dan pengujian] |
+
 ## Struktur File
 
 ```
 main.py   # entry point dan menu utama
 buku.py   # data buku dan 6 fitur wajib Tahap 1
 README.md
+Riwayat.py
+undo.py     # Tahap 3: class Stack, rekam_undo, lihat_aksi_terakhir
 ```
