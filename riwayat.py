@@ -7,7 +7,7 @@ def ringkasan_buku(buku):
     return f"{buku['genre']}; {buku['tahun_terbit']}"
 
 
-def catat_riwayat(aksi, kode, judul, nilai_lama, nilai_baru):
+def catat_riwayat(aksi, kode, judul, nilai_lama, nilai_baru, aksi_dibatalkan="-"):
     """Catat satu aksi yang BERHASIL sebagai node baru di akhir daftar.
     no_urut naik otomatis, waktu diambil dari sistem."""
     catatan = {
@@ -18,6 +18,7 @@ def catat_riwayat(aksi, kode, judul, nilai_lama, nilai_baru):
         "nilai_lama": nilai_lama,
         "nilai_baru": nilai_baru,
         "waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "aksi_dibatalkan": aksi_dibatalkan,
     }
     daftar_riwayat.insert_akhir(catatan)
 
