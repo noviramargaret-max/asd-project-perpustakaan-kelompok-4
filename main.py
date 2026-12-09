@@ -27,6 +27,7 @@ def tampilkan_menu():
     print("13. Layani pemesan")
     print("14. Lihat antrean pemesanan")
     print("15. Muat data contoh (untuk demo)")
+    print("0. Keluar")
 def main():
     # Array of Struct: list berisi dict, satu dict = satu buku
     koleksi_buku = []
