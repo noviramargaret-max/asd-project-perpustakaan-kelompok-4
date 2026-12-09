@@ -68,6 +68,15 @@ def rekam_undo(aksi, kode, data_pulih, posisi=None):
     stack_undo.push(entri)
 
 # ---------------------------------------------------------------------------
+# Tahap 4: kosongkan stack undo (dipakai saat antrean pemesanan berubah)
+# ---------------------------------------------------------------------------
+
+def kosongkan_undo():
+    """Kosongkan stack undo memakai operasi Stack: pop sampai is_empty."""
+    while not stack_undo.is_empty():
+        stack_undo.pop()
+
+# ---------------------------------------------------------------------------
 # U5: Lihat aksi terakhir (pakai peek, tidak mengubah ukuran stack)
 # ---------------------------------------------------------------------------
 
@@ -90,3 +99,4 @@ def lihat_aksi_terakhir():
 
     print(f"Aksi yang bisa dibatalkan: {stack_undo.size()}")
     print(f"Aksi terakhir: {aksi} buku {kode}{keterangan}")
+
