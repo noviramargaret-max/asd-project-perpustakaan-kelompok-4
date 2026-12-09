@@ -53,7 +53,7 @@ def main():
             riwayat.tampilkan_riwayat_per_buku()
         elif pilihan == "9":
             riwayat.tampilkan_riwayat_terbaru()
-         elif pilihan == "10":
+        elif pilihan == "10":
             buku.undo_terakhir(koleksi_buku)
         elif pilihan == "11":
             undo.lihat_aksi_terakhir()
