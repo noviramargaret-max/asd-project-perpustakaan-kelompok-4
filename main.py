@@ -69,7 +69,7 @@ def main():
            print("Terima kasih. Data dan riwayat tidak disimpan permanen.")
             break
         else:
-           print("Pilihan tidak valid. Masukkan angka 0 sampai 12.")
+           print("Pilihan tidak valid. Masukkan angka 0 sampai 15.")
 
 if __name__ == "__main__":
     main()
