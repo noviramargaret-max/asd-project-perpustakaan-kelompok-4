@@ -57,7 +57,7 @@ def main():
             buku.undo_terakhir(koleksi_buku)
         elif pilihan == "11":
             undo.lihat_aksi_terakhir()
-       elif pilihan == "12":
+        elif pilihan == "12":
             buku.pesan_buku(koleksi_buku)
         elif pilihan == "13":
             buku.layani_pemesan(koleksi_buku)
