@@ -412,6 +412,93 @@ def undo_terakhir(koleksi):
               f"Status dikembalikan dari {status_sebelum} menjadi {status_pulih}.")
         catat_riwayat("UNDO", kode, judul, status_sebelum, status_pulih,
                       aksi_dibatalkan=aksi)
+# ---------------------------------------------------------------------------
+# Fitur Q3: Pesan buku (masuk antrean)
+# ---------------------------------------------------------------------------
+
+def pesan_buku(koleksi):
+    print("\n=== PESAN BUKU (MASUK ANTREAN) ===")
+    kode = minta_input("Kode buku: ")
+    if kode == "":
+        print("Kode buku tidak boleh kosong.")
+        return
+
+    buku = cari_berdasarkan_kode(koleksi, kode)
+    if buku is None:
+        print(f"Buku dengan kode '{kode}' tidak ditemukan dalam koleksi.")
+        return
+
+    # Hanya buku yang TIDAK bisa dipinjam langsung yang boleh dipesan
+    if bisa_dipinjam_langsung(buku, STATUS_TERSEDIA):
+        print(f"Buku '{buku['judul']}' tersedia dan tidak ada antrean. "
+              "Gunakan menu Update status untuk meminjam.")
+        return
+
+    nama = minta_input("Nama pemesan: ")
+    if nama == "":
+        print("Nama pemesan tidak boleh kosong.")
+        return
+
+    no_pesan, posisi = daftar_pemesan(buku["kode_buku"], nama)
+    kosongkan_undo()    # antrean berubah: stack undo dikosongkan (tidak direkam)
+    print(f"Pemesan {nama} masuk antrean buku '{buku['judul']}' "
+          f"(no. pesan {no_pesan}, posisi {posisi}).")
+# ---------------------------------------------------------------------------
+# Fitur Q4 dan Q5: Layani pemesan (pinjamkan dari antrean)
+# ---------------------------------------------------------------------------
+
+def layani_pemesan(koleksi):
+    print("\n=== LAYANI PEMESAN ===")
+    kode = minta_input("Kode buku: ")
+    if kode == "":
+        print("Kode buku tidak boleh kosong.")
+        return
+
+    buku = cari_berdasarkan_kode(koleksi, kode)
+    if buku is None:
+        print(f"Buku dengan kode '{kode}' tidak ditemukan dalam koleksi.")
+        return
+    judul = buku["judul"]
+
+    # Semua pemeriksaan SEBELUM pemesan dilihat atau dikeluarkan
+    antrean_buku = ambil_antrean(buku["kode_buku"])
+    if antrean_buku is None or antrean_buku.is_empty():
+        print(f"Tidak ada pemesan untuk buku '{judul}'.")
+        return
+    if buku["status"] != STATUS_TERSEDIA:
+        print(f"Buku '{judul}' masih berstatus Dipinjam. "
+              "Pemesan baru bisa dilayani setelah buku dikembalikan.")
+        return
+
+    # Lihat pemesan terdepan dengan front() (belum dikeluarkan)
+    pemesan = antrean_buku.front()
+    nama = pemesan["nama_pemesan"]
+    no_pesan = pemesan["no_pesan"]
+    print(f"Pemesan terdepan: no. pesan {no_pesan}, nama {nama}")
+
+    while True:
+        pilihan = minta_input("Pilih: y = pinjamkan, t = pemesan tidak jadi, "
+                              "n = kembali: ").lower()
+        if pilihan in ("y", "t", "n"):
+            break
+        print("Pilihan tidak valid. Masukkan 'y', 't', atau 'n'.")
+
+    if pilihan == "n":
+        # Tidak ada yang berubah
+        print(f"Proses dibatalkan. Pemesan {nama} tetap berada di urutan terdepan.")
+    elif pilihan == "t":
+        # Hanya mengeluarkan pemesan terdepan (tidak ada riwayat, undo tetap)
+        antrean_buku.dequeue()
+        print(f"Pemesan {nama} dikeluarkan dari antrean (tidak jadi).")
+    else:
+        # y: dequeue baru dipanggil setelah pilihan petugas
+        antrean_buku.dequeue()
+        ubah_status_inti(buku, STATUS_DIPINJAM)    # fungsi inti, bukan F4
+        catat_riwayat("PINJAM_ANTREAN", buku["kode_buku"], judul,
+                      STATUS_TERSEDIA, STATUS_DIPINJAM)
+        kosongkan_undo()    # antrean berubah: stack undo dikosongkan (tidak direkam)
+        print(f"Buku '{judul}' dipinjamkan kepada {nama} (no. pesan {no_pesan}). "
+              f"Status diubah: {STATUS_TERSEDIA} menjadi {STATUS_DIPINJAM}.")
 
 # ---------------------------------------------------------------------------
 # Fitur Q6: Lihat antrean pemesanan (per buku, tanpa mengubah antrean)
