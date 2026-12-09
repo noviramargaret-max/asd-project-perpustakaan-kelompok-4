@@ -343,6 +343,15 @@ def hapus_buku(koleksi):
         return
 
     print("Detail buku yang akan dihapus:")
+
+    # Q2: buku Tersedia yang masih punya pemesan tidak boleh dihapus
+    if not bisa_dipinjam_langsung(buku, STATUS_TERSEDIA):
+        print(f"Buku '{buku['judul']}' tidak dapat dihapus karena masih memiliki "
+              f"{jumlah_pemesan(buku['kode_buku'])} pemesan di antrean. "
+              "Layani atau keluarkan pemesan terlebih dahulu.")
+        return
+
+    print("Detail buku yang akan dihapus:")
     print(f"  Judul     : {buku['judul']}")
     print(f"  Pengarang : {buku['pengarang']}")
     print(f"  Genre     : {buku['genre']}")
