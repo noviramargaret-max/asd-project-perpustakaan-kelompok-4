@@ -414,6 +414,48 @@ def undo_terakhir(koleksi):
                       aksi_dibatalkan=aksi)
 
 # ---------------------------------------------------------------------------
+# Fitur Q6: Lihat antrean pemesanan (per buku, tanpa mengubah antrean)
+# ---------------------------------------------------------------------------
+
+def lihat_antrean(koleksi):
+    print("\n=== ANTREAN PEMESANAN ===")
+    ada_antrean = False
+
+    for kode, antrean_buku in antrean_pemesanan.items():
+        if antrean_buku.is_empty():
+            continue    # antrean kosong tidak ditampilkan
+        buku = cari_berdasarkan_kode(koleksi, kode)
+        if buku is None:
+            continue
+
+        ada_antrean = True
+        print(f"\nBuku: '{buku['judul']}' ({kode}, status {buku['status']}, "
+              f"menunggu {antrean_buku.size()})")
+
+        # Isi tabel dari to_list() (salinan, antrean tidak berubah)
+        baris = []
+        for posisi, pemesan in enumerate(antrean_buku.to_list(), start=1):
+            baris.append([str(posisi), str(pemesan["no_pesan"]), pemesan["nama_pemesan"]])
+
+        kolom = ["Posisi", "No. Pesan", "Nama Pemesan"]
+        lebar = [len(nama) for nama in kolom]
+        for isi in baris:
+            for i, sel in enumerate(isi):
+                lebar[i] = max(lebar[i], len(sel))
+
+        def format_baris(isi):
+            return " | ".join(sel.ljust(lebar[i]) for i, sel in enumerate(isi))
+
+        garis = "-+-".join("-" * w for w in lebar)
+        print(format_baris(kolom))
+        print(garis)
+        for isi in baris:
+            print(format_baris(isi))
+        print(garis)
+        print(f"Berikutnya: {antrean_buku.front()['nama_pemesan']}.")
+
+    if not ada_antrean:
+        print("Belum ada antrean pemesanan.")
 # Tambahan: data contoh untuk demo/pengujian (data hilang saat program ditutup)
 # ---------------------------------------------------------------------------
 
