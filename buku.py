@@ -294,6 +294,11 @@ def update_status_buku(koleksi):
     print(f"Buku '{buku['judul']}' berhasil {kata_kerja}. "
           f"Status diubah: {status_lama} menjadi {status_baru}.")
 
+     # Q2: pengembalian tetap berjalan, hanya ditambah pesan jika ada pemesan
+    if status_baru == STATUS_TERSEDIA and jumlah_pemesan(buku["kode_buku"]) > 0:
+        print(f"Buku '{buku['judul']}' memiliki "
+              f"{jumlah_pemesan(buku['kode_buku'])} pemesan di antrean. "
+              "Gunakan menu Layani pemesan.")
 
 # ---------------------------------------------------------------------------
 # Fitur 5: Filter Buku Berdasarkan Genre
