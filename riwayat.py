@@ -85,7 +85,7 @@ def catat_riwayat(aksi, kode, judul, nilai_lama, nilai_baru, aksi_dibatalkan="-"
 # ---------------------------------------------------------------------------
 # Tampilan tabel (dipakai R2, R3, R4)
 # ---------------------------------------------------------------------------
-DAFTAR_AKSI = ["TAMBAH", "PINJAM", "KEMBALI", "HAPUS", "UNDO"]
+DAFTAR_AKSI = ["TAMBAH", "PINJAM", "KEMBALI", "HAPUS", "UNDO", "PINJAM_ANTREAN"]
 
 
 def _teks_aksi(data):
