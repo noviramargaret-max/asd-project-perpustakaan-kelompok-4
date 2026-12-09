@@ -23,7 +23,10 @@ def tampilkan_menu():
     print("9. Riwayat terbaru")
     print("10. Undo aksi terakhir")
     print("11. Lihat aksi terakhir")
-    print("12. Muat data contoh (untuk demo)")
+    print("12. Pesan buku (masuk antrean)")
+    print("13. Layani pemesan")
+    print("14. Lihat antrean pemesanan")
+    print("15. Muat data contoh (untuk demo)")
 def main():
     # Array of Struct: list berisi dict, satu dict = satu buku
     koleksi_buku = []
@@ -54,7 +57,13 @@ def main():
             buku.undo_terakhir(koleksi_buku)
         elif pilihan == "11":
             undo.lihat_aksi_terakhir()
-        elif pilihan == "12":
+       elif pilihan == "12":
+            buku.pesan_buku(koleksi_buku)
+        elif pilihan == "13":
+            buku.layani_pemesan(koleksi_buku)
+        elif pilihan == "14":
+            buku.lihat_antrean(koleksi_buku)
+        elif pilihan == "15":
             buku.muat_data_contoh(koleksi_buku)
         elif pilihan == "0":
            print("Terima kasih. Data dan riwayat tidak disimpan permanen.")
