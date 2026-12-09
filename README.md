@@ -39,6 +39,21 @@ Pilih menu dengan mengetik angka lalu tekan Enter. Menu 7 memuat data untuk demo
 - [x] F4: Update status buku (toggle otomatis Tersedia/Dipinjam dengan konfirmasi y/n)
 - [x] F5: Filter buku berdasarkan genre (partial match, tidak case sensitive)
 - [x] F6: Hapus buku (ditolak jika status Dipinjam, konfirmasi y/n sebelum hapus)
+- [x] R1: Catat riwayat otomatis (TAMBAH, PINJAM, KEMBALI, HAPUS) lewat satu fungsi `catat_riwayat`, hanya jika aksi berhasil
+- [x] R2: Tampilkan seluruh riwayat (terlama ke terbaru, ringkasan jumlah per aksi)
+- [x] R3: Tampilkan riwayat per buku (kode persis sama, buku yang sudah dihapus tetap bisa dicari)
+- [x] R4: Tampilkan N riwayat terbaru (Doubly Linked List dengan tail, validasi N bulat lebih dari 0)
+- [x] U1: Class Stack buatan sendiri (push, pop, peek, is_empty, size) di `undo.py`
+- [x] U2: Rekam aksi otomatis dari F1, F4, F6 lewat satu fungsi `rekam_undo`, hanya jika aksi berhasil
+- [x] U3: Undo aksi terakhir (tambah, pinjam, kembali, hapus), satu aksi per satu kali Undo
+- [x] U4: Undo tercatat di riwayat sebagai UNDO dengan atribut `aksi_dibatalkan`
+- [x] U5: Lihat aksi terakhir tanpa membatalkannya (memakai `peek`)
+- [x] Q1: Class Queue buatan sendiri (enqueue, dequeue, front, is_empty, size, to_list) dan antrean per buku di `antrean.py`
+- [x] Q2: F4 dan F6 menghormati antrean (buku yang punya pemesan tidak bisa dipinjam langsung atau dihapus)
+- [x] Q3: Pesan buku, masuk antrean buku yang tidak bisa dipinjam langsung
+- [x] Q4: Layani pemesan, meminjamkan kepada pemesan terdepan (y, t, n) setelah buku dikembalikan
+- [x] Q5: Pinjam dari antrean tercatat sebagai PINJAM_ANTREAN di riwayat, stack undo dikosongkan saat antrean berubah
+- [x] Q6: Lihat antrean pemesanan per buku, berurutan dari yang paling lama menunggu
 
 ## 5. Pembagian Tugas
 Tahap 1
@@ -65,12 +80,21 @@ Tahap 3
 | [Veronika Susanti Kae] | [U4 catat UNDO di riwayat dan U5 lihat aksi terakhir] |
 | [Martha Hilda Eren] | [U3 Undo aksi terakhir, menu di `main.py`, README, dan pengujian] |
 
+Tahap 4
+| Anggota | Tugas |
+|---------|-------|
+| [Novira Amelia Margaret] | [Q1: class Queue, antrean per buku, fungsi bantu (`antrean.py`)] |
+| [Diflora Hilda Jelirusma Tole] | [Q2: pemeriksaan antrean di F4 dan F6 ] |
+| [Veronika Susanti Kae] | [Q5 (kosongkan undo, riwayat PINJAM_ANTREAN) dan Q6 lihat antrean ] |
+| [Martha Hilda Eren] | [Q3 pesan buku, Q4 layani pemesan, menu di `main.py`, README, dan pengujian] |
+
 ## Struktur File
 
 ```
 main.py   # entry point dan menu utama
 buku.py   # data buku dan 6 fitur wajib Tahap 1
 README.md
-Riwayat.py
+Riwayat.py # Riwayat Peminjaman dengan Linket List
 undo.py     # Tahap 3: class Stack, rekam_undo, lihat_aksi_terakhir
+antrean.py # Antrean Pemesan Buku dengan Queue
 ```
