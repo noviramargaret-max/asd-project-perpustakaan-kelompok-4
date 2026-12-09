@@ -260,6 +260,14 @@ def update_status_buku(koleksi):
     if buku is None:
         print(f"Buku dengan kode '{kode}' tidak ditemukan dalam koleksi.")
         return
+    
+    # Q2: buku Tersedia yang masih punya pemesan tidak bisa dipinjam lewat F4
+    if (buku["status"] == STATUS_TERSEDIA
+            and not bisa_dipinjam_langsung(buku, STATUS_TERSEDIA)):
+        print(f"Buku '{buku['judul']}' tidak dapat dipinjam langsung karena memiliki "
+              f"{jumlah_pemesan(buku['kode_buku'])} pemesan di antrean. "
+              "Gunakan menu Layani pemesan.")
+        return
 
     print("Informasi buku:")
     print(f"  Judul     : {buku['judul']}")
