@@ -91,10 +91,11 @@ Tahap 4
 ## Struktur File
 
 ```
-main.py   # entry point dan menu utama
-buku.py   # data buku dan 6 fitur wajib Tahap 1
+main.py      # entry point dan menu utama
+buku.py      # data buku (Tahap 1) dan fitur yang mengubah koleksi
+Riwayat.py   # Tahap 2: Doubly Linked List dan fitur riwayat
+undo.py      # Tahap 3: Stack dan fitur lihat aksi terakhir
+antrean.py   # Tahap 4: Queue dan antrean per buku
 README.md
-Riwayat.py # Riwayat Peminjaman dengan Linket List
-undo.py     # Tahap 3: class Stack, rekam_undo, lihat_aksi_terakhir
-antrean.py # Antrean Pemesan Buku dengan Queue
+.gitignore
 ```
