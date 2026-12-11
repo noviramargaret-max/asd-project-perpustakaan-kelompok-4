@@ -101,9 +101,9 @@ def _cetak_tabel(buat_iterator):
     kunci = ["no_urut", "waktu", "aksi", "kode_buku", "judul", "nilai_lama", "nilai_baru"]
     
  def isi_baris(data):
-        isi = [data[k] for k in kunci]
-        isi[2] = _teks_aksi(data)    # kolom Aksi
-        return isi
+    isi = [data[k] for k in kunci]
+    isi[2] = _teks_aksi(data)    # kolom Aksi
+    return isi
      
     lebar = [len(nama) for nama in kolom]
     for data in buat_iterator():
