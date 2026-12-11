@@ -557,14 +557,14 @@ def muat_data_contoh(koleksi):
     ditambah = 0
     for kode, judul, pengarang, genre, tahun in contoh:
         if not kode_sudah_ada(koleksi, kode):
-            koleksi.append({
+            buku_contoh = {
                 "kode_buku": kode,
                 "judul": judul,
                 "pengarang": pengarang,
                 "genre": genre,
                 "tahun_terbit": tahun,
                 "status": STATUS_TERSEDIA,
-            })
+            }
             koleksi.append(buku_contoh)
             catat_riwayat("TAMBAH", kode, judul, "-", ringkasan_buku(buku_contoh))
             ditambah += 1
